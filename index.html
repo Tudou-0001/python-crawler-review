@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python爬虫入门完整复习（day7–day14）</title>
+    <style>
+      :root {
+        --bg: #fafaf8;
+        --bg-alt: #f0efe9;
+        --card: #ffffff;
+        --fg: #1f2328;
+        --fg-muted: #6a737d;
+        --accent: #0a66c2;
+        --accent-soft: rgba(10, 102, 194, 0.1);
+        --border: #e2e2dc;
+        --code-bg: #f4f3ee;
+        --code-fg: #24292f;
+        --th-bg: #f0efe9;
+        --link: #0a66c2;
+        --answer-bg: #fffdf3;
+        --answer-border: #e8c84a;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.05);
+      }
+      [data-theme="dark"] {
+        --bg: #16181d;
+        --bg-alt: #1d2026;
+        --card: #1e2128;
+        --fg: #e6e6e6;
+        --fg-muted: #9aa0a6;
+        --accent: #7cb3ff;
+        --accent-soft: rgba(124, 179, 255, 0.12);
+        --border: #2e323a;
+        --code-bg: #121419;
+        --code-fg: #d7dae0;
+        --th-bg: #262a33;
+        --link: #7cb3ff;
+        --answer-bg: #23261d;
+        --answer-border: #8a7a2f;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", Roboto, sans-serif;
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+      /* header bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 10px 24px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar .doc-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .theme-toggle {
+        flex-shrink: 0;
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--fg);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      /* headings */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        line-height: 1.35;
+        margin: 1.6em 0 0.6em;
+        color: var(--fg);
+      }
+      h1 {
+        font-size: 1.9em;
+        padding-bottom: 0.4em;
+        border-bottom: 3px solid var(--accent);
+        margin-top: 0;
+      }
+      h1:not(:first-child) {
+        margin-top: 1.8em;
+      }
+      h2 {
+        font-size: 1.45em;
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--border);
+      }
+      h3 {
+        font-size: 1.2em;
+      }
+      h4 {
+        font-size: 1.05em;
+      }
+      /* toc */
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 24px 0;
+        box-shadow: var(--shadow);
+      }
+      .toc h2 {
+        border: none;
+        margin: 0 0 8px;
+        font-size: 1em;
+        color: var(--fg-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .toc ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .toc li {
+        margin: 2px 0;
+      }
+      .toc a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      .toc .toc-l3 {
+        padding-left: 1.4em;
+        font-size: 0.95em;
+      }
+      /* text */
+      p {
+        margin: 0.8em 0;
+      }
+      a {
+        color: var(--link);
+      }
+      strong {
+        font-weight: 650;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2em 0;
+      }
+      blockquote {
+        margin: 1em 0;
+        padding: 0.4em 1.1em;
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        color: var(--fg);
+      }
+      blockquote p {
+        margin: 0.5em 0;
+      }
+      /* code */
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 0.88em;
+        background: var(--code-bg);
+        color: var(--code-fg);
+        padding: 0.15em 0.4em;
+        border-radius: 5px;
+      }
+      pre.code-block {
+        position: relative;
+        background: var(--code-bg);
+        color: var(--code-fg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        line-height: 1.55;
+        margin: 1.1em 0;
+      }
+      pre.code-block code {
+        background: none;
+        padding: 0;
+        font-size: 0.9em;
+      }
+      .lang-badge {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        font-size: 11px;
+        color: var(--fg-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1px 8px;
+        border-radius: 999px;
+      }
+      /* lists */
+      ul,
+      ol {
+        padding-left: 1.6em;
+        margin: 0.8em 0;
+      }
+      li {
+        margin: 0.3em 0;
+      }
+      li.task {
+        list-style: none;
+        margin-left: -1.2em;
+      }
+      li.task input {
+        accent-color: var(--accent);
+        margin-right: 0.5em;
+      }
+      li.task.done {
+        color: var(--fg-muted);
+        text-decoration: line-through;
+      }
+      /* tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 1.1em 0;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.95em;
+      }
+      th,
+      td {
+        padding: 8px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: var(--th-bg);
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: var(--accent-soft);
+      }
+      /* quiz answers */
+      details.answer {
+        background: var(--answer-bg);
+        border: 1px solid var(--answer-border);
+        border-radius: 10px;
+        margin: 1.1em 0;
+        overflow: hidden;
+      }
+      details.answer summary {
+        cursor: pointer;
+        padding: 12px 16px;
+        font-weight: 600;
+        user-select: none;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      details.answer summary::-webkit-details-marker {
+        display: none;
+      }
+      details.answer summary::before {
+        content: "▶";
+        font-size: 0.8em;
+        color: var(--answer-border);
+        transition: transform 0.15s;
+      }
+      details.answer[open] summary::before {
+        transform: rotate(90deg);
+      }
+      details.answer summary .answer-tag {
+        font-size: 0.78em;
+        font-weight: 700;
+        color: var(--answer-border);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      details.answer .answer-body {
+        padding: 0 16px 14px;
+        border-top: 1px dashed var(--answer-border);
+      }
+      details.answer .answer-body p:first-child {
+        margin-top: 0.9em;
+      }
+      details.answer .answer-body > :last-child {
+        margin-bottom: 0.4em;
+      }
+      /* footer */
+      .footer {
+        margin-top: 3em;
+        padding-top: 1em;
+        border-top: 1px solid var(--border);
+        color: var(--fg-muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      /* print */
+      @media print {
+        body {
+          background: #fff;
+        }
+        .topbar {
+          display: none;
+        }
+        .page {
+          max-width: none;
+          padding: 0;
+        }
+        details.answer {
+          border-color: #ccc;
+          background: #fff;
+        }
+        details.answer summary::before {
+          content: "▸ ";
+        }
+        details.answer:not([open]) {
+          border-style: dashed;
+        }
+        details.answer:not([open]) summary {
+          color: #333;
+        }
+        pre.code-block,
+        .table-wrap,
+        blockquote {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <span class="doc-title">Python爬虫入门完整复习（day7–day14）</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+        🌓 主题
+      </button>
+    </div>
+    <div class="page">
+      <nav class="toc"><h2>目录</h2><ul><li class="toc-l1"><a href="#h-0-python-爬虫入门完整复习-day7-day14">Python 爬虫入门完整复习（day7–day14）</a></li><li class="toc-l2"><a href="#h-2-0-先装好工具">0. 先装好工具</a></li><li class="toc-l2"><a href="#h-9-1-python-最基本的东西">1. Python 最基本的东西</a></li><li class="toc-l3"><a href="#h-10-1-1-变量-打印-注释">1.1 变量、打印、注释</a></li><li class="toc-l3"><a href="#h-13-1-2-字符串-爬虫处理最多的类型">1.2 字符串：爬虫处理最多的类型</a></li><li class="toc-l3"><a href="#h-16-1-3-列表-一排数据">1.3 列表：一排数据</a></li><li class="toc-l3"><a href="#h-19-1-4-字典-靠-名字-取数据">1.4 字典：靠“名字”取数据</a></li><li class="toc-l3"><a href="#h-22-1-5-判断和循环">1.5 判断和循环</a></li><li class="toc-l3"><a href="#h-25-1-6-函数-把一段代码包起来">1.6 函数：把一段代码包起来</a></li><li class="toc-l3"><a href="#h-28-1-7-import-和装库">1.7 import 和装库</a></li><li class="toc-l3"><a href="#h-31-1-8-文件-文本用-w-a-图片视频用-wb">1.8 文件：文本用 `w/a`，图片视频用 `wb`</a></li><li class="toc-l3"><a href="#h-34-1-9-错误处理">1.9 错误处理</a></li><li class="toc-l3"><a href="#h-37-1-10-本章小练习">1.10 本章小练习</a></li><li class="toc-l2"><a href="#h-42-2-爬虫到底在做什么">2. 爬虫到底在做什么</a></li><li class="toc-l3"><a href="#h-43-2-1-四步走">2.1 四步走</a></li><li class="toc-l3"><a href="#h-46-2-2-两种工具">2.2 两种工具</a></li><li class="toc-l3"><a href="#h-49-2-3-浏览器-f12-要看哪里">2.3 浏览器 F12 要看哪里</a></li><li class="toc-l3"><a href="#h-52-2-4-合规提醒">2.4 合规提醒</a></li><li class="toc-l2"><a href="#h-54-3-day7-第一个爬虫-requests">3. day7：第一个爬虫——requests</a></li><li class="toc-l3"><a href="#h-55-3-1-先记住这三件事">3.1 先记住这三件事</a></li><li class="toc-l3"><a href="#h-57-3-2-最小例子">3.2 最小例子</a></li><li class="toc-l3"><a href="#h-59-3-3-加请求头">3.3 加请求头</a></li><li class="toc-l3"><a href="#h-62-3-4-下载图片">3.4 下载图片</a></li><li class="toc-l3"><a href="#h-65-3-5-常见错误">3.5 常见错误</a></li><li class="toc-l2"><a href="#h-68-4-day8-html-和-xpath">4. day8：HTML 和 XPath</a></li><li class="toc-l3"><a href="#h-69-4-1-html-长什么样">4.1 HTML 长什么样</a></li><li class="toc-l3"><a href="#h-72-4-2-用-lxml-解析">4.2 用 lxml 解析</a></li><li class="toc-l3"><a href="#h-76-4-3-xpath-速查">4.3 XPath 速查</a></li><li class="toc-l3"><a href="#h-81-4-4-壁纸批量下载思路">4.4 壁纸批量下载思路</a></li><li class="toc-l3"><a href="#h-84-4-5-常见错误">4.5 常见错误</a></li><li class="toc-l2"><a href="#h-87-5-day9-小说多章抓取">5. day9：小说多章抓取</a></li><li class="toc-l3"><a href="#h-88-5-1-单章-标题和正文">5.1 单章：标题和正文</a></li><li class="toc-l3"><a href="#h-91-5-2-目录页找所有章节链接">5.2 目录页找所有章节链接</a></li><li class="toc-l3"><a href="#h-94-5-3-文件保存">5.3 文件保存</a></li><li class="toc-l2"><a href="#h-98-6-day10-动态页面和-json">6. day10：动态页面和 JSON</a></li><li class="toc-l3"><a href="#h-99-6-1-静态网页与动态网页">6.1 静态网页与动态网页</a></li><li class="toc-l3"><a href="#h-102-6-2-读取-json">6.2 读取 JSON</a></li><li class="toc-l3"><a href="#h-105-6-3-嵌套取值">6.3 嵌套取值</a></li><li class="toc-l3"><a href="#h-110-6-4-下载媒体">6.4 下载媒体</a></li><li class="toc-l2"><a href="#h-113-7-day11-get-post-和字符串解析">7. day11：GET、POST 和字符串解析</a></li><li class="toc-l3"><a href="#h-114-7-1-get-和-post">7.1 GET 和 POST</a></li><li class="toc-l3"><a href="#h-117-7-2-从网页文本里切出-play_id">7.2 从网页文本里切出 `play_id`</a></li><li class="toc-l3"><a href="#h-121-7-3-用-post-拿播放地址">7.3 用 POST 拿播放地址</a></li><li class="toc-l2"><a href="#h-125-8-day12-正则表达式-视频-音频合并">8. day12：正则表达式、视频+音频合并</a></li><li class="toc-l3"><a href="#h-126-8-1-正则基础">8.1 正则基础</a></li><li class="toc-l3"><a href="#h-130-8-2-b站视频-从页面里找-video-audio-地址">8.2 B站视频：从页面里找 video/audio 地址</a></li><li class="toc-l3"><a href="#h-133-8-3-下载两个文件并合并">8.3 下载两个文件并合并</a></li><li class="toc-l3"><a href="#h-136-8-4-常见问题">8.4 常见问题</a></li><li class="toc-l2"><a href="#h-139-9-day13-drissionpage-控制浏览器">9. day13：DrissionPage 控制浏览器</a></li><li class="toc-l3"><a href="#h-140-9-1-打开和关闭">9.1 打开和关闭</a></li><li class="toc-l3"><a href="#h-144-9-2-常用方法">9.2 常用方法</a></li><li class="toc-l3"><a href="#h-147-9-3-百度图片例子">9.3 百度图片例子</a></li><li class="toc-l3"><a href="#h-150-9-4-b站自动化流程-思路">9.4 B站自动化流程（思路）</a></li><li class="toc-l3"><a href="#h-153-9-5-常见坑">9.5 常见坑</a></li><li class="toc-l2"><a href="#h-156-10-day14-监听接口-小红书和-csv">10. day14：监听接口、小红书和 CSV</a></li><li class="toc-l3"><a href="#h-157-10-1-为什么要监听接口">10.1 为什么要监听接口</a></li><li class="toc-l3"><a href="#h-160-10-2-csv-保存">10.2 CSV 保存</a></li><li class="toc-l3"><a href="#h-163-10-3-try-except">10.3 try/except</a></li><li class="toc-l3"><a href="#h-168-10-4-xhs-常见问题">10.4 XHS 常见问题</a></li><li class="toc-l2"><a href="#h-171-11-常用报错速查">11. 常用报错速查</a></li><li class="toc-l2"><a href="#h-175-12-day7-day14-自测题">12. day7–day14 自测题</a></li><li class="toc-l2"><a href="#h-186-13-接下来学什么">13. 接下来学什么</a></li></ul></nav> <h1 id="h-0-python-爬虫入门完整复习-day7-day14">Python 爬虫入门完整复习（day7–day14）</h1>
+<blockquote><p>这是一份从头开始的复习讲义，范围是你<strong>真正学过的 day7–day14</strong>。顺序：先补 Python 基本功，再按天复习爬虫。每个知识点都配了可以照着敲的小例子；代码中的 Cookie、API Key 一律用占位符，别把真实的填进公开页面。</p>
+<p>手机阅读建议：先看目录，哪一节忘了点哪一节。代码块可以左右滑动；不用担心看不懂长代码，先看每节的“先记住这三件事”。</p></blockquote>
+<h2 id="h-2-0-先装好工具">0. 先装好工具</h2>
+<p>在 PyCharm 的终端（Terminal）里运行：</p>
+<pre class="code-block has-lang"><span class="lang-badge">text</span><code>pip install requests lxml
+pip install DrissionPage
+pip install moviepy</code></pre>
+<ul>
+<li><code>requests</code>：向网站发请求（day7 开始用）。</li>
+<li><code>lxml</code>：用 XPath 找网页里的元素（day8 开始用）。</li>
+<li><code>DrissionPage</code>：控制真实浏览器（day13 开始用）。</li>
+<li><code>moviepy</code>：把视频和音频合并（day12 用）。</li>
+<li><code>json</code>、<code>csv</code>、<code>re</code>、<code>time</code>、<code>os</code> 都是 Python 自带的，不用安装。</li>
+</ul>
+<p>如果下载很慢，可以换清华镜像：</p>
+<pre class="code-block has-lang"><span class="lang-badge">text</span><code>pip install requests lxml -i https://pypi.tuna.tsinghua.edu.cn/simple</code></pre>
+<p>装完在 Python 里运行 <code>import requests</code>，没有红色报错就说明成功。</p>
+<h2 id="h-9-1-python-最基本的东西">1. Python 最基本的东西</h2>
+<h3 id="h-10-1-1-变量-打印-注释">1.1 变量、打印、注释</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>name = &quot;小明&quot;      # 字符串（文字）
+age = 18           # 整数
+price = 9.9        # 小数
+is_student = True  # 布尔值：True / False
+
+print(name)
+print(age, price)
+print(f&quot;我叫{name}，今年{age}岁，价格{price}元&quot;)
+# 这是注释，Python 不会执行这一行</code></pre>
+<ul>
+<li>变量就是“给一个数据起名字”，以后用名字取数据。</li>
+<li><code>print()</code> 把结果显示出来。</li>
+<li><code>f&quot;...&quot;</code> 叫 f-string，花括号 <code>{}</code> 里可以直接放变量。</li>
+</ul>
+<h3 id="h-13-1-2-字符串-爬虫处理最多的类型">1.2 字符串：爬虫处理最多的类型</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>s = &quot;  Hello Python  &quot;
+print(len(s))            # 长度
+print(s.strip())         # 去掉两端空格
+print(s.strip().lower()) # 转小写
+print(s.strip().split(&quot; &quot;))  # 按空格切成列表
+print(s.replace(&quot;Python&quot;, &quot;爬虫&quot;))
+print(&quot;Python&quot; in s)     # 判断是否包含
+print(s.strip()[0])      # 取第一个字符（位置从 0 开始）</code></pre>
+<p>常用方法：<code>strip()</code> 去空白、<code>split()</code> 切分、<code>replace()</code> 替换、<code>find()</code> 找位置。爬虫里经常从一大段网页文字里“切”出标题、链接、数字。</p>
+<h3 id="h-16-1-3-列表-一排数据">1.3 列表：一排数据</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>names = [&quot;张三&quot;, &quot;李四&quot;, &quot;王五&quot;]
+print(names[0])       # 第一个
+print(names[-1])      # 最后一个
+print(names[0:2])     # 前两个（不包含位置 2）
+names.append(&quot;赵六&quot;)  # 末尾追加
+print(len(names))
+
+for n in names:
+    print(n)</code></pre>
+<ul>
+<li>下标从 0 开始。</li>
+<li>切片 <code>[开始:结束]</code> 不包含结束位置。</li>
+<li><code>append()</code> 往列表末尾加一个元素。</li>
+</ul>
+<h3 id="h-19-1-4-字典-靠-名字-取数据">1.4 字典：靠“名字”取数据</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>student = {
+    &quot;name&quot;: &quot;小明&quot;,
+    &quot;age&quot;: 18,
+    &quot;skills&quot;: [&quot;Python&quot;, &quot;Excel&quot;]
+}
+print(student[&quot;name&quot;])
+print(student[&quot;skills&quot;][0])
+print(student.get(&quot;phone&quot;, &quot;没填&quot;))  # 没有这个键也不报错</code></pre>
+<ul>
+<li>字典用 <code>键: 值</code> 存数据，用 <code>d[&quot;键&quot;]</code> 取。</li>
+<li>没有这个键时，<code>d[&quot;键&quot;]</code> 会报 <code>KeyError</code>；<code>d.get(&quot;键&quot;)</code> 会返回 <code>None</code>，或者你给的默认值。</li>
+<li>JSON 数据在 Python 里最终就是“字典套列表、列表套字典”。</li>
+</ul>
+<h3 id="h-22-1-5-判断和循环">1.5 判断和循环</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>score = 85
+if score &gt;= 90:
+    print(&quot;优秀&quot;)
+elif score &gt;= 60:
+    print(&quot;及格&quot;)
+else:
+    print(&quot;不及格&quot;)
+
+for i in range(3):   # 0、1、2，不含 3
+    print(i)
+
+n = 0
+while n &lt; 3:
+    print(n)
+    n += 1</code></pre>
+<p>后面爬虫经常写“翻 1 到 5 页”：<code>for page in range(1, 6):</code>。</p>
+<h3 id="h-25-1-6-函数-把一段代码包起来">1.6 函数：把一段代码包起来</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>def get_title(html):
+    title = html.xpath(&quot;//h1/text()&quot;)
+    if title:
+        return title[0]
+    return &quot;没有标题&quot;
+
+def save_text(filename, text):
+    with open(filename, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(text)
+
+print(get_title(tree))</code></pre>
+<p><code>def 函数名(参数):</code> 定义函数，<code>return</code> 把结果送回去。重复用的“下载一张图”“保存一行数据”适合写成函数。</p>
+<h3 id="h-28-1-7-import-和装库">1.7 import 和装库</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import requests
+import time
+import csv
+import json
+import re
+import os
+
+from lxml import etree
+from DrissionPage import ChromiumPage</code></pre>
+<ul>
+<li><code>import 模块</code>：导入整个模块，用 <code>模块.功能()</code>。</li>
+<li><code>from 模块 import 名字</code>：只导入某个名字，直接用。</li>
+<li>报 <code>ModuleNotFoundError</code>：说明没装，运行 <code>pip install 包名</code>。</li>
+<li><code>pip</code> 要用和你运行代码同一个 Python。PyCharm 里最好用终端里的 <code>python -m pip install ...</code>。</li>
+</ul>
+<h3 id="h-31-1-8-文件-文本用-w-a-图片视频用-wb">1.8 文件：文本用 <code>w/a</code>，图片视频用 <code>wb</code></h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code># 写文本（覆盖）
+with open(&quot;a.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;你好&quot;)
+
+# 追加文本
+with open(&quot;a.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;\n第二行&quot;)
+
+# 读文本
+with open(&quot;a.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    content = f.read()
+
+# 写二进制（图片、视频、音频）
+with open(&quot;test.jpg&quot;, &quot;wb&quot;) as f:
+    f.write(response.content)
+
+# 读二进制
+with open(&quot;test.jpg&quot;, &quot;rb&quot;) as f:
+    data = f.read()</code></pre>
+<ul>
+<li><code>with open(...) as f:</code> 会自动关闭文件。</li>
+<li>中文文本一定加 <code>encoding=&quot;utf-8&quot;</code>。</li>
+<li>CSV 写文件加 <code>newline=&quot;&quot;</code>，否则 Windows 上可能多出空行。</li>
+<li><code>response.text</code> 是文字，<code>response.content</code> 是二进制。写 <code>.jpg/.png/.mp3/.mp4</code> 用 <code>wb</code>。</li>
+</ul>
+<h3 id="h-34-1-9-错误处理">1.9 错误处理</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>try:
+    money = &quot;50&quot;
+    print(20 / money)   # 字符串不能直接除
+except Exception as e:
+    print(&quot;程序出错了：&quot;, e)
+
+print(&quot;这行继续执行&quot;)</code></pre>
+<p>爬虫里一个网页缺字段很常见（比如没有作者、没有点赞数）。把可能缺字段的那一条数据包进 <code>try/except</code>，这一条失败就不让它把整个程序弄停。</p>
+<h3 id="h-37-1-10-本章小练习">1.10 本章小练习</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>prices = [19.9, 99, &quot;39&quot;, 5]</code></pre>
+<ol>
+<li>用循环打印每个价格。</li>
+<li>把所有价格加起来（先想清楚字符串 <code>&quot;39&quot;</code> 怎么转成数字）。</li>
+<li>用字典保存 <code>{&quot;name&quot;: &quot;Python&quot;, &quot;price&quot;: 39}</code> 并打印。</li>
+</ol>
+<p>参考答案：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>prices = [19.9, 99, &quot;39&quot;, 5]
+total = 0
+for p in prices:
+    total += float(p)
+print(total)
+
+book = {&quot;name&quot;: &quot;Python&quot;, &quot;price&quot;: 39}
+print(book[&quot;name&quot;], book[&quot;price&quot;])</code></pre>
+<h2 id="h-42-2-爬虫到底在做什么">2. 爬虫到底在做什么</h2>
+<h3 id="h-43-2-1-四步走">2.1 四步走</h3>
+<pre class="code-block has-lang"><span class="lang-badge">text</span><code>① 发请求  → ② 拿响应  → ③ 解析数据  → ④ 保存
+requests   text/html     XPath/JSON/正则   txt/csv/图片/视频</code></pre>
+<ul>
+<li><strong>请求</strong>：你让 Python 打开一个网址，通常用 <code>requests.get(url)</code>。</li>
+<li><strong>响应</strong>：网站返回网页源代码或 JSON 数据，<code>response.text</code> / <code>response.json()</code>。</li>
+<li><strong>解析</strong>：从一堆 HTML 或 JSON 里找出你要的标题、链接、价格。</li>
+<li><strong>保存</strong>：写进 CSV、Excel、TXT，或下载图片、视频。</li>
+</ul>
+<h3 id="h-46-2-2-两种工具">2.2 两种工具</h3>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>工具</th><th>特点</th></tr></thead><tbody><tr><td>网页源代码里就有数据</td><td><code>requests</code></td><td>快，适合静态网页</td></tr><tr><td>数据由 JavaScript 动态加载</td><td>浏览器 / <code>DrissionPage</code></td><td>真实浏览器，能看到动态内容</td></tr><tr><td>需要登录、点按钮、滚动</td><td><code>DrissionPage</code></td><td>能模拟人操作，但速度慢</td></tr><tr><td>公开 JSON 接口</td><td><code>requests</code> + JSON</td><td>最省资源，但要找到接口</td></tr></tbody></table></div>
+<p>**什么时候用 <code>requests</code>，什么时候用 DrissionPage？** 先在浏览器里看网页源代码：如果右键“查看网页源代码”能搜到商品标题，用 requests 就行；如果源代码里没有，而按 F12 后 Network（网络）里能看到一条返回 JSON 的请求，就抓那条接口；如果既动态又需要登录/点击，就用 DrissionPage。</p>
+<h3 id="h-49-2-3-浏览器-f12-要看哪里">2.3 浏览器 F12 要看哪里</h3>
+<ul>
+<li><strong>Elements（元素）</strong>：看当前网页的 HTML 结构，找 XPath。</li>
+<li><strong>Network（网络）→ Fetch/XHR</strong>：看网页动态请求的接口和返回数据。</li>
+<li><strong>Console（控制台）</strong>：可以运行 <code>document.title</code> 试试。</li>
+<li><strong>Headers</strong>：看 <code>User-Agent</code>、<code>Cookie</code>、<code>Referer</code> 等请求头。</li>
+<li><strong>Response / Preview</strong>：看接口返回的 JSON。</li>
+</ul>
+<p>注意：网页右键的“查看网页源代码”和 F12 Elements 里看到的可能不一样。前者是服务器最初返回的 HTML，后者是 JS 执行后的结构。</p>
+<h3 id="h-52-2-4-合规提醒">2.4 合规提醒</h3>
+<p>只采集公开、非敏感、自己有权访问的数据；不要绕过登录、验证码、付费墙；不要大量频繁请求把别人网站打崩；看到 <code>robots.txt</code> 和网站条款要遵守。本讲义所有例子只作学习。</p>
+<h2 id="h-54-3-day7-第一个爬虫-requests">3. day7：第一个爬虫——requests</h2>
+<h3 id="h-55-3-1-先记住这三件事">3.1 先记住这三件事</h3>
+<ol>
+<li><code>requests.get(url)</code> 会返回一个响应对象。</li>
+<li>文字用 <code>response.text</code>，图片/音频等二进制用 <code>response.content</code>。</li>
+<li>很多网站会检查 <code>User-Agent</code>，不伪装就会拒绝。</li>
+</ol>
+<h3 id="h-57-3-2-最小例子">3.2 最小例子</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import requests
+
+url = &quot;https://www.baidu.com&quot;
+response = requests.get(url)
+print(response.status_code)   # 200 表示成功
+print(response.text[:200])    # 打印前 200 个字符</code></pre>
+<h3 id="h-59-3-3-加请求头">3.3 加请求头</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import requests
+
+url = &quot;https://www.baidu.com&quot;
+headers = {
+    &quot;User-Agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &quot;
+                  &quot;AppleWebKit/537.36 (KHTML, like Gecko) &quot;
+                  &quot;Chrome/120.0.0.0 Safari/537.36&quot;
+}
+response = requests.get(url, headers=headers, timeout=10)
+response.encoding = &quot;utf-8&quot;   # 中文乱码时试试
+print(response.status_code)
+print(response.text[:500])</code></pre>
+<p><code>User-Agent</code> 是浏览器的“自我介绍”。requests 默认会把自己说成 <code>python-requests</code>，有些网站看到就拒绝。<code>timeout=10</code> 表示最多等 10 秒，避免一直卡住。</p>
+<h3 id="h-62-3-4-下载图片">3.4 下载图片</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import requests
+
+url = &quot;这里放图片的完整地址&quot;
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+response = requests.get(url, headers=headers, timeout=10)
+
+with open(&quot;下载图片.jpg&quot;, &quot;wb&quot;) as f:
+    f.write(response.content)
+
+print(&quot;下载完成&quot;)</code></pre>
+<ul>
+<li>网页源码里 <code>&lt;img src=&quot;...&quot;&gt;</code> 的 <code>src</code> 就是图片地址，有时是相对地址，要拼上网站域名。</li>
+<li><code>.jpg</code> 文件用 <code>wb</code>；不要用 <code>.text</code> 写图片。</li>
+</ul>
+<h3 id="h-65-3-5-常见错误">3.5 常见错误</h3>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>可能原因</th><th>解决</th></tr></thead><tbody><tr><td><code>ModuleNotFoundError: requests</code></td><td>没装库/装到了别的 Python</td><td><code>python -m pip install requests</code></td></tr><tr><td>返回 403</td><td>网站拒绝</td><td>加 User-Agent；不要频繁请求</td></tr><tr><td>返回的内容很少</td><td>数据是 JS 动态加载</td><td>F12 找接口，或用 DrissionPage</td></tr><tr><td>中文乱码</td><td>编码不对</td><td><code>response.encoding = &quot;utf-8&quot;</code></td></tr><tr><td>图片打不开</td><td>用了 <code>text</code> 或地址不对</td><td>用 <code>content</code> + <code>wb</code>；在浏览器里先打开图片地址</td></tr></tbody></table></div>
+<p><strong>练习</strong>：用 requests 访问一个公开网站，打印状态码、响应长度和前 100 个字符；再把一张公开图片保存到电脑。</p>
+<h2 id="h-68-4-day8-html-和-xpath">4. day8：HTML 和 XPath</h2>
+<h3 id="h-69-4-1-html-长什么样">4.1 HTML 长什么样</h3>
+<pre class="code-block has-lang"><span class="lang-badge">html</span><code>&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;我的网页&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;大标题&lt;/h1&gt;
+    &lt;div id=&quot;content&quot;&gt;
+      &lt;p class=&quot;intro&quot;&gt;第一段文字&lt;/p&gt;
+      &lt;a href=&quot;https://example.com&quot;&gt;一个链接&lt;/a&gt;
+      &lt;img src=&quot;cat.jpg&quot; alt=&quot;小猫&quot;&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li>标签：<code>&lt;h1&gt;</code>、<code>&lt;div&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;a&gt;</code>、<code>&lt;img&gt;</code>。</li>
+<li>属性：<code>id=&quot;content&quot;</code>、<code>class=&quot;intro&quot;</code>、<code>href=&quot;...&quot;</code>、<code>src=&quot;...&quot;</code>。</li>
+<li>网页就是一棵“标签树”，XPath 用 <code>/</code>、<code>//</code> 在这棵树里找节点。</li>
+</ul>
+<details class="answer"><summary><span class="answer-tag">答案</span>4.2 用 lxml 解析</summary>
+<div class="answer-body">
+
+</div></details>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from lxml import etree
+
+html_text = &quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;标题&lt;/h1&gt;&lt;p&gt;内容&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;
+html = etree.HTML(html_text)
+title = html.xpath(&quot;//h1/text()&quot;)
+print(title)          # ['标题']
+print(title[0])       # 标题</code></pre>
+<p>真实网页：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import requests
+from lxml import etree
+
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+response = requests.get(&quot;https://example.com&quot;, headers=headers)
+html = etree.HTML(response.text)
+print(html.xpath(&quot;//h1/text()&quot;))</code></pre>
+<h3 id="h-76-4-3-xpath-速查">4.3 XPath 速查</h3>
+<div class="table-wrap"><table><thead><tr><th>写法</th><th>意思</th><th>例子</th></tr></thead><tbody><tr><td><code>//h1</code></td><td>整页所有 <code>h1</code></td><td><code>//h1/text()</code></td></tr><tr><td><code>/html/body</code></td><td>从根开始逐层找</td><td><code>/html/body/h1</code></td></tr><tr><td><code>//div[@id=&quot;content&quot;]</code></td><td>id 等于 content 的 div</td><td>—</td></tr><tr><td><code>//span[@class=&quot;price&quot;]</code></td><td>class 等于 price</td><td>—</td></tr><tr><td><code>//a/@href</code></td><td>取所有 a 的链接</td><td>—</td></tr><tr><td><code>//img/@src</code></td><td>取所有图片地址</td><td>—</td></tr><tr><td><code>.//span</code></td><td>在当前节点下面找</td><td>循环里常用</td></tr><tr><td><code>//div//p</code></td><td>div 下面任意层级的 p</td><td>—</td></tr><tr><td><code>//div[@class=&quot;a&quot;]//dd/a/@href</code></td><td>组合条件</td><td>—</td></tr></tbody></table></div>
+<p>几个重点：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>links = html.xpath(&quot;//a/@href&quot;)             # 列表
+first = html.xpath(&quot;//a/@href&quot;)[0]
+texts = html.xpath(&quot;//p[@class='intro']/text()&quot;)
+for t in texts:
+    print(t)</code></pre>
+<ul>
+<li><code>text()</code> 取节点文字，<code>@href</code> 取 href 属性，<code>@src</code> 取 src 属性。</li>
+<li>结果是列表，使用前要检查是不是空的。</li>
+<li><code>class</code> 里有多个值时（比如 <code>class=&quot;card item&quot;</code>），写 <code>@class=&quot;card&quot;</code> 匹配不上，可以写 <code>contains(@class,'card')</code>。</li>
+<li>XPath 写错不会报错，只是得到空列表，所以“打印一下”很重要。</li>
+</ul>
+<h3 id="h-81-4-4-壁纸批量下载思路">4.4 壁纸批量下载思路</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from lxml import etree
+import requests
+
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+html = etree.HTML(requests.get(&quot;https://bizhi1.com/&quot;, headers=headers).text)
+
+imgs = html.xpath(&quot;//img[@class='这里填页面实际 class']&quot;)
+for img in imgs:
+    src = img.xpath(&quot;./@src&quot;)
+    if src:
+        img_url = src[0]
+        # 如果是 /xxx.jpg 这样的相对地址，需要拼域名
+        data = requests.get(img_url, headers=headers).content
+        with open(&quot;壁纸.jpg&quot;, &quot;wb&quot;) as f:
+            f.write(data)</code></pre>
+<p>一个页面有大量图片时，要处理“相对地址”和“重名文件”；可以用 <code>enumerate</code> 给文件名加序号。</p>
+<h3 id="h-84-4-5-常见错误">4.5 常见错误</h3>
+<ul>
+<li>直接 <code>html.xpath(...).text</code>：错，XPath 返回列表，先取 <code>[0]</code>。</li>
+<li>class 写错或网页改版：得到空列表。</li>
+<li>网站要求 UA：加 headers。</li>
+<li>图片是懒加载：<code>src</code> 可能是占位图，真正的地址在 <code>data-src</code> 等属性里；可以用 F12 看。</li>
+</ul>
+<p><strong>练习</strong>：打开一个公开网页，找出页面所有 <code>&lt;a&gt;</code> 的链接和所有 <code>&lt;img&gt;</code> 的图片地址，分别存成两个列表。</p>
+<h2 id="h-87-5-day9-小说多章抓取">5. day9：小说多章抓取</h2>
+<h3 id="h-88-5-1-单章-标题和正文">5.1 单章：标题和正文</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from lxml import etree
+import requests
+
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+url = &quot;这里填小说章节地址&quot;
+html = etree.HTML(requests.get(url, headers=headers).text)
+
+title = html.xpath(&quot;//h1/text()&quot;)[0]
+content = html.xpath(&quot;//div[@id='content']/text()&quot;)
+text = &quot;&quot;.join(content)   # 有些网站把正文拆成很多段
+
+with open(&quot;章节.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(title + &quot;\n&quot;)
+    f.write(text + &quot;\n&quot;)</code></pre>
+<p>如果网页提示“内容加载中”，可能是 JS 动态加载或者有反爬，这时要检查 F12。</p>
+<h3 id="h-91-5-2-目录页找所有章节链接">5.2 目录页找所有章节链接</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>url = &quot;这里填小说目录页&quot;
+html = etree.HTML(requests.get(url, headers=headers).text)
+
+links = html.xpath(&quot;//div[@class='listmain']//dd/a/@href&quot;)
+print(len(links))
+
+for href in links[12:22]:   # 前 12 个可能是书架等链接，这里取 12 到 21 章
+    chapter_url = &quot;https://www.diandingnnn.cc&quot; + href
+    print(&quot;准备抓：&quot;, chapter_url)
+    # 访问 chapter_url，再按上面的方法取标题和正文</code></pre>
+<ul>
+<li><code>[12:22]</code>：从下标 12 开始，到 21 结束（不含 22）。</li>
+<li>反斜杠/绝对路径/相对路径要拼起来；更稳的方式是 <code>urllib.parse.urljoin(目录页, href)</code>。</li>
+<li>记得 <code>time.sleep(2)</code>，每次请求之间等一会。</li>
+</ul>
+<h3 id="h-94-5-3-文件保存">5.3 文件保存</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import os
+
+os.makedirs(&quot;剑来&quot;, exist_ok=True)   # 存在也不报错
+with open(os.path.join(&quot;剑来&quot;, title + &quot;.txt&quot;), &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(title + &quot;\n&quot;)
+    f.write(text + &quot;\n&quot;)</code></pre>
+<p>爬虫抓完的数据通常不止一次用，文件命名要固定、路径要清楚，避免覆盖。用 <code>os.path.join()</code> 拼路径，比手写 <code>\</code> 不容易出错。</p>
+<p><strong>练习</strong>：抓某本公开小说的前 3 章，分别存成 3 个 UTF-8 的 txt 文件；检查文件能不能打开、内容有没有乱码。</p>
+<h2 id="h-98-6-day10-动态页面和-json">6. day10：动态页面和 JSON</h2>
+<h3 id="h-99-6-1-静态网页与动态网页">6.1 静态网页与动态网页</h3>
+<ul>
+<li><strong>静态</strong>：服务器返回完整 HTML，<code>requests.get(url).text</code> 里就有数据。</li>
+<li><strong>动态</strong>：数据是页面加载后由 JS 请求接口，从 JSON 里取到再显示，原始 HTML 里可能没有这个数据。</li>
+</ul>
+<p>判断方法：F12 → Network（网络）→ Fetch/XHR，刷新页面，看有没有返回 JSON 的请求；点开 Response/Preview 看内容。</p>
+<h3 id="h-102-6-2-读取-json">6.2 读取 JSON</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import json
+import requests
+
+url = &quot;这里填一个返回 JSON 的公开接口&quot;
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;, &quot;Referer&quot;: &quot;这里填来源页面&quot;}
+response = requests.get(url, headers=headers, timeout=10)
+
+data = response.json()          # 如果服务器返回的是 JSON
+# 或者 data = json.loads(response.text)
+print(type(data))
+print(list(data.keys()))
+print(data[&quot;这里填键名&quot;])</code></pre>
+<p>JSON 和 Python 的对应关系：<code>{}</code> → 字典，<code>[]</code> → 列表，<code>&quot;文字&quot;</code> → 字符串，<code>123</code> → 整数，<code>true/false</code> → <code>True/False</code>，<code>null</code> → <code>None</code>。</p>
+<h3 id="h-105-6-3-嵌套取值">6.3 嵌套取值</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>data = {
+    &quot;code&quot;: 0,
+    &quot;data&quot;: {
+        &quot;songs&quot;: [
+            {&quot;id&quot;: 1, &quot;name&quot;: &quot;歌曲一&quot;, &quot;artist&quot;: {&quot;name&quot;: &quot;歌手&quot;}},
+            {&quot;id&quot;: 2, &quot;name&quot;: &quot;歌曲二&quot;, &quot;artist&quot;: {&quot;name&quot;: &quot;另一位&quot;}}
+        ]
+    }
+}
+
+songs = data[&quot;data&quot;][&quot;songs&quot;]
+for song in songs:
+    print(song[&quot;name&quot;], song[&quot;artist&quot;][&quot;name&quot;])</code></pre>
+<p>用 <code>.get()</code> 更安全：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>name = song.get(&quot;name&quot;, &quot;未知&quot;)
+artist = song.get(&quot;artist&quot;, {}).get(&quot;name&quot;, &quot;未知&quot;)</code></pre>
+<p>遇到列表里每项结构不完全一样，忘了用 <code>.get()</code> 和 <code>try/except</code> 就会 <code>KeyError</code>。</p>
+<h3 id="h-110-6-4-下载媒体">6.4 下载媒体</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>media_url = &quot;这里填图片/音频/视频的地址&quot;
+response = requests.get(media_url, headers=headers, timeout=30)
+
+with open(&quot;媒体文件.jpg&quot;, &quot;wb&quot;) as f:
+    f.write(response.content)</code></pre>
+<p><strong>练习</strong>：找一个公开返回 JSON 的接口（例如公开的天气数据），打印它的顶层键和一个嵌套字段。只练习，不要用来做商业采集。</p>
+<details class="answer"><summary><span class="answer-tag">答案</span>7. day11：GET、POST 和字符串解析</summary>
+<div class="answer-body">
+
+</div></details>
+<h3 id="h-114-7-1-get-和-post">7.1 GET 和 POST</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code># GET：参数拼在网址后面
+r = requests.get(&quot;https://httpbin.org/get&quot;, params={&quot;q&quot;: &quot;Python&quot;})
+print(r.url)
+
+# POST：参数放在请求体
+r = requests.post(&quot;https://httpbin.org/post&quot;, data={&quot;id&quot;: &quot;123&quot;})
+print(r.text)</code></pre>
+<ul>
+<li><code>GET</code>：一般是“查询/拿数据”，参数在 URL 的 <code>?key=value&amp;...</code> 里。</li>
+<li><code>POST</code>：一般是“提交”，参数通过 <code>data=</code> 或 <code>json=</code> 发送。</li>
+<li>需要 JSON 请求体时：<code>requests.post(url, json={&quot;id&quot;: &quot;123&quot;})</code>。</li>
+<li>有些网站会给音视频地址加 <code>Referer</code>、<code>Cookie</code> 校验，请求时要把对应的头带上。</li>
+</ul>
+<h3 id="h-117-7-2-从网页文本里切出-play_id">7.2 从网页文本里切出 <code>play_id</code></h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>response = requests.get(&quot;这里填歌曲页面&quot;, headers=headers)
+text = response.text.replace('\\u0022', '&quot;')   # 把转义的引号还原成 &quot;
+
+# 假设页面里有 &quot;play_id&quot;:&quot;abc123&quot;
+play_id = text.split('&quot;play_id&quot;:')[1].split('&quot;')[1]
+print(play_id)</code></pre>
+<p>这是课程里用的“字符串切分”办法。实际项目中，<code>split</code> 很依赖页面格式，页面一变就失效；可以用正则表达式或 JSON 解析代替：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import re
+match = re.search(r'&quot;play_id&quot;\s*:\s*&quot;(.+?)&quot;', text)
+if match:
+    play_id = match.group(1)</code></pre>
+<h3 id="h-121-7-3-用-post-拿播放地址">7.3 用 POST 拿播放地址</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>api = &quot;https://这里填真实接口&quot;
+payload = {&quot;id&quot;: play_id}
+response = requests.post(api, data=payload, headers=headers)
+result = response.json()
+
+audio_url = result[&quot;data&quot;][&quot;url&quot;]
+print(audio_url)</code></pre>
+<p>接口地址和字段名以你用 F12 看到的为准；页面改版后接口和字段也会变。</p>
+<p><strong>练习</strong>：用 <code>requests.get(..., params={&quot;wd&quot;: &quot;Python&quot;})</code> 向一个公开搜索页面发请求，打印返回状态码和最终 URL。</p>
+<h2 id="h-125-8-day12-正则表达式-视频-音频合并">8. day12：正则表达式、视频+音频合并</h2>
+<h3 id="h-126-8-1-正则基础">8.1 正则基础</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import re
+
+text = '名字: &quot;小明&quot;, 年龄: 18'
+name = re.search(r'&quot;(.+?)&quot;', text)
+print(name.group(1))       # 小明
+numbers = re.findall(r&quot;\d+&quot;, text)
+print(numbers)             # ['18']</code></pre>
+<div class="table-wrap"><table><thead><tr><th>符号</th><th>意思</th></tr></thead><tbody><tr><td><code>.</code></td><td>任意一个字符（默认不匹配换行）</td></tr><tr><td><code>+</code></td><td>一个或多个</td></tr><tr><td><code>?</code></td><td>0 个或 1 个</td></tr><tr><td><code>+?</code></td><td>非贪婪：尽量少匹配</td></tr><tr><td><code>()</code></td><td>捕获组，结果里保留括号里的内容</td></tr><tr><td><code>\d</code></td><td>数字</td></tr><tr><td><code>\s</code></td><td>空白字符</td></tr><tr><td><code>r&quot;...&quot;</code></td><td>原始字符串，反斜杠不转义，写正则时常用</td></tr></tbody></table></div>
+<p><code>re.findall(pattern, text)</code> 会返回列表；有括号时，返回括号里捕获到的内容。</p>
+<h3 id="h-130-8-2-b站视频-从页面里找-video-audio-地址">8.2 B站视频：从页面里找 video/audio 地址</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import re
+import requests
+
+headers = {
+    &quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;,
+    &quot;Referer&quot;: &quot;https://www.bilibili.com/&quot;,
+    &quot;Cookie&quot;: &quot;这里填自己的 Cookie&quot;
+}
+html = requests.get(&quot;这里填视频页面&quot;, headers=headers).text
+
+videos = re.findall(r'&quot;baseUrl&quot;:&quot;(.+?)&quot;', html)
+print(len(videos))
+
+video_url = videos[0]
+audio_url = videos[-1]</code></pre>
+<p>课程里的示例是从 <code>window.__playinfo__</code> 里匹配 <code>baseUrl</code>。实际地址可能被转义，也可以先保存页面再检查；不要把自己的 Cookie 发给别人。</p>
+<h3 id="h-133-8-3-下载两个文件并合并">8.3 下载两个文件并合并</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>def download(url, filename):
+    with requests.get(url, headers=headers, timeout=60, stream=True) as r:
+        with open(filename, &quot;wb&quot;) as f:
+            for chunk in r.iter_content(1024 * 64):
+                if chunk:
+                    f.write(chunk)
+
+download(video_url, &quot;video.mp4&quot;)
+download(audio_url, &quot;audio.mp3&quot;)
+
+from moviepy.editor import VideoFileClip, AudioFileClip
+
+v = VideoFileClip(&quot;video.mp4&quot;)
+a = AudioFileClip(&quot;audio.mp3&quot;)
+final = v.set_audio(a)
+final.write_videofile(&quot;output.mp4&quot;, codec=&quot;libx264&quot;, audio_codec=&quot;aac&quot;)
+final.close()
+v.close()
+a.close()</code></pre>
+<ul>
+<li>有的视频网站把视频流和音频流分开，所以要分别下载，再用 moviepy 合并。</li>
+<li>如果导入 <code>moviepy.editor</code> 报错，可以试新版写法：<code>from moviepy import VideoFileClip, AudioFileClip</code>。</li>
+<li>合完记得关闭对象、删除临时文件，否则文件被占用会导致不能删除。</li>
+</ul>
+<h3 id="h-136-8-4-常见问题">8.4 常见问题</h3>
+<ul>
+<li>匹配不到：先 <code>print(html[:2000])</code> 或把 HTML 保存到文件里搜 <code>baseUrl</code>。</li>
+<li>下载是 0 字节：可能被防盗链、URL 过期、需要 Referer/Cookie。</li>
+<li>合并失败：看 moviepy 报错；检查 ffmpeg 是否安装。</li>
+<li>不要用真实 Cookie 写进代码然后分享给别人。</li>
+</ul>
+<p><strong>练习</strong>：把一段公开网页保存成 <code>test.html</code>，用 <code>re.findall(r'&quot;(.+?)&quot;', text)</code> 练习提取引号里的内容。</p>
+<h2 id="h-139-9-day13-drissionpage-控制浏览器">9. day13：DrissionPage 控制浏览器</h2>
+<h3 id="h-140-9-1-打开和关闭">9.1 打开和关闭</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from DrissionPage import ChromiumPage
+
+page = ChromiumPage()
+page.get(&quot;https://www.baidu.com&quot;)
+print(page.title)
+# 用完及时关闭
+page.quit()</code></pre>
+<p>如果电脑没有 Chrome，只有 Edge，第一次要指定浏览器路径：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from DrissionPage import ChromiumOptions
+
+co = ChromiumOptions()
+co.set_browser_path(r&quot;C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe&quot;)
+page = ChromiumPage(co)</code></pre>
+<h3 id="h-144-9-2-常用方法">9.2 常用方法</h3>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>作用</th></tr></thead><tbody><tr><td><code>page.get(url)</code></td><td>打开网址</td></tr><tr><td><code>page.ele(&quot;选择器&quot;)</code></td><td>找第一个元素</td></tr><tr><td><code>page.eles(&quot;选择器&quot;)</code></td><td>找所有元素，返回列表</td></tr><tr><td><code>page.wait(2)</code></td><td>等 2 秒</td></tr><tr><td><code>ele.input(&quot;文字&quot;)</code></td><td>在输入框里输入</td></tr><tr><td><code>ele.click()</code></td><td>点击</td></tr><tr><td><code>ele.clear()</code></td><td>清空输入框</td></tr><tr><td><code>ele.text</code></td><td>取文字</td></tr><tr><td><code>ele.html</code></td><td>取元素的 HTML</td></tr><tr><td><code>ele.attr(&quot;href&quot;)</code></td><td>取属性</td></tr><tr><td><code>page.scroll.to_bottom()</code></td><td>滚到底部</td></tr><tr><td><code>page.scroll.down(500)</code></td><td>向下滚 500 像素</td></tr><tr><td><code>page.get_screenshot(path=&quot;图片.png&quot;)</code></td><td>截图</td></tr><tr><td><code>page.latest_tab</code></td><td>最新打开的标签页</td></tr><tr><td><code>tab.close()</code></td><td>关闭标签页</td></tr></tbody></table></div>
+<p>选择器可以写 <code>#id</code>、<code>.class</code>、<code>tag:div</code>，也可以写 XPath：<code>xpath://div[@class=&quot;card&quot;]</code>。</p>
+<h3 id="h-147-9-3-百度图片例子">9.3 百度图片例子</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from DrissionPage import ChromiumPage
+import time
+
+page = ChromiumPage()
+page.get(&quot;https://image.baidu.com/&quot;)
+time.sleep(2)
+
+page.ele(&quot;#chat-textarea&quot;).input(&quot;刘亦菲&quot;)
+page.ele(&quot;#chat-submit-button&quot;).click()
+time.sleep(5)
+
+imgs = page.eles(&quot;xpath://div[@class='这里填实际图片卡片class']//img&quot;)
+for img in imgs:
+    img.save(&quot;刘亦菲&quot;)</code></pre>
+<p>页面会改版，选择器要从 F12 里现找。DrissionPage 的 <code>ele</code>/<code>eles</code> 找不到元素时不会立刻报错，而是返回空对象或空列表，所以要打印数量、判断处理。</p>
+<h3 id="h-150-9-4-b站自动化流程-思路">9.4 B站自动化流程（思路）</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>page.get(&quot;https://www.bilibili.com/&quot;)
+# 输入搜索词、点击搜索
+# 等待新标签页
+new_page = page.latest_tab
+# 点“最多播放”
+# 取视频页链接列表
+# for 链接 in 列表:
+#     tab = page.new_tab(链接)
+#     调用视频下载函数(tab.html)
+#     tab.close()</code></pre>
+<p>核心是：DrissionPage 负责“打开、点击、切换标签页”，真正的解析和下载仍然用你在 day7–day12 学的 <code>requests</code>/XPath/正则。</p>
+<h3 id="h-153-9-5-常见坑">9.5 常见坑</h3>
+<ul>
+<li>不要用 <code>time.sleep</code> 太短：页面没加载完就找不到元素。</li>
+<li>弹窗遮挡：先点关闭（比如“以后再说”）。</li>
+<li>选择器错：F12 里复制到的 class 可能有多个类名，尽量用更稳定的 id 或上一级结构。</li>
+<li>浏览器开着时别重复运行太多实例，调试时先关旧窗口。</li>
+<li>自动浏览器速度比 requests 慢，但能处理很多动态页面。</li>
+</ul>
+<p><strong>练习</strong>：用 DrissionPage 打开百度，输入“Python”，点击搜索，打印结果页面标题，截图保存到 <code>baidu.png</code>。</p>
+<h2 id="h-156-10-day14-监听接口-小红书和-csv">10. day14：监听接口、小红书和 CSV</h2>
+<h3 id="h-157-10-1-为什么要监听接口">10.1 为什么要监听接口</h3>
+<p>小红书搜索页的数据不是一个普通 HTML 表格，而是页面发 POST 请求到接口拿 JSON。用 <code>page.listen.start()</code> 可以在浏览器里监听这个接口，等它返回时直接拿响应数据。</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>from DrissionPage import ChromiumPage
+import time, csv, os
+
+kw = input(&quot;请输入要搜索的内容：&quot;)
+page = ChromiumPage()
+
+# 1) 先开监听
+page.listen.start(
+    &quot;https://so.xiaohongshu.com/api/sns/web/v2/search/notes&quot;,
+    method=&quot;POST&quot;
+)
+
+# 2) 再打开搜索页
+page.get(f&quot;https://www.xiaohongshu.com/search_result_ai?keyword={kw}&amp;source=web_explore_feed&quot;)
+time.sleep(3)
+
+allData = []
+for i in range(20):
+    page.scroll.to_bottom()
+    time.sleep(1)
+
+    # 3) 等监听到的那次请求
+    res = page.listen.wait()
+    result = res.response.body     # 已经是 Python 字典
+
+    items = result[&quot;data&quot;][&quot;items&quot;]
+    for item in items:
+        try:
+            id_ = item[&quot;id&quot;]
+            token = item[&quot;xsec_token&quot;]
+            title = item[&quot;note_card&quot;][&quot;display_title&quot;]
+            name = item[&quot;note_card&quot;][&quot;user&quot;][&quot;nickname&quot;]
+            avatar = item[&quot;note_card&quot;][&quot;user&quot;][&quot;avatar&quot;]
+            info = item[&quot;note_card&quot;][&quot;interact_info&quot;]
+            allData.append([
+                id_, token, title, name, avatar,
+                info[&quot;liked_count&quot;], info[&quot;collected_count&quot;],
+                info[&quot;comment_count&quot;], info[&quot;shared_count&quot;]
+            ])
+        except Exception as e:
+            print(&quot;这条数据字段不全，跳过：&quot;, e)
+
+os.makedirs(&quot;大蓝书数据&quot;, exist_ok=True)
+with open(&quot;大蓝书数据/大蓝书数据.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow([&quot;id&quot;, &quot;token&quot;, &quot;标题&quot;, &quot;name&quot;, &quot;头像&quot;, &quot;点赞&quot;, &quot;收藏&quot;, &quot;评论&quot;, &quot;分享&quot;])
+    writer.writerows(allData)
+
+print(&quot;共保存&quot;, len(allData), &quot;条&quot;)</code></pre>
+<h3 id="h-160-10-2-csv-保存">10.2 CSV 保存</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import csv
+
+rows = [[&quot;鲁班&quot;, &quot;3&quot;, &quot;男&quot;], [&quot;兰陵王&quot;, &quot;13&quot;, &quot;男&quot;]]
+
+with open(&quot;测试.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow([&quot;姓名&quot;, &quot;年龄&quot;, &quot;性别&quot;])   # 表头
+    writer.writerows(rows)                     # 数据</code></pre>
+<ul>
+<li><code>writerow</code> 写一行，<code>writerows</code> 写多行。</li>
+<li><code>encoding=&quot;utf-8&quot;</code> 保证中文不乱码；Excel 打开如果乱码，可以试 <code>utf-8-sig</code>。</li>
+<li><code>newline=&quot;&quot;</code> 防止 Windows 下多空行。</li>
+<li><code>rows</code> 里的每个元素是一个列表，列表长度要和表头对应。</li>
+</ul>
+<h3 id="h-163-10-3-try-except">10.3 try/except</h3>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>try:
+    value = 20 / &quot;50&quot;
+except Exception as e:
+    print(&quot;错误原因：&quot;, e)</code></pre>
+<p>课程里的例子：<code>money = &quot;50&quot;</code>，<code>20 / money</code> 会报 <code>TypeError: unsupported operand type(s) for /: 'int' and 'str'</code>。原因：字符串不能直接除，要 <code>int(money)</code> 或 <code>float(money)</code>。</p>
+<p>爬虫里同理：</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>try:
+    price = float(item[&quot;price&quot;])
+except:
+    price = 0</code></pre>
+<h3 id="h-168-10-4-xhs-常见问题">10.4 XHS 常见问题</h3>
+<ul>
+<li>没登录：可能拿不到数据或条数很少。不要随便拿别人的 Cookie；登录态有时效。</li>
+<li>接口变了：F12 里重新找搜索接口的 URL 和字段。</li>
+<li><code>page.listen.wait()</code> 卡住：可能是滚动没触发请求，或者监听 URL 不匹配；先打印一下页面有没有加载出来。</li>
+<li>数据字段缺失：用 <code>try/except</code> 或 <code>.get()</code>。</li>
+<li>抓取频率：别疯狂滚动；停顿一下，尊重网站。</li>
+</ul>
+<p><strong>练习</strong>：把 <code>allData</code> 改成只保存标题、作者、点赞三项，并打印前 3 条检查。</p>
+<h2 id="h-171-11-常用报错速查">11. 常用报错速查</h2>
+<div class="table-wrap"><table><thead><tr><th>报错</th><th>常见原因</th><th>解决</th></tr></thead><tbody><tr><td><code>ModuleNotFoundError</code></td><td>库没装</td><td><code>python -m pip install 库名</code></td></tr><tr><td><code>NameError</code></td><td>变量/函数名拼错或没定义</td><td>检查拼写、定义顺序</td></tr><tr><td><code>KeyError</code></td><td>字典里没有这个键</td><td>检查字段名；用 <code>.get()</code></td></tr><tr><td><code>IndexError</code></td><td>列表下标越界</td><td>先打印列表长度，判断再取 <code>[0]</code></td></tr><tr><td><code>TypeError</code></td><td>类型不对（字符串除数字等）</td><td><code>int()</code>/<code>float()</code>/<code>str()</code> 转换</td></tr><tr><td><code>SyntaxError</code></td><td>少括号、冒号、缩进错</td><td>看报错行上下，检查缩进</td></tr><tr><td>403</td><td>被拒绝</td><td>加请求头；降低频率</td></tr><tr><td>429</td><td>请求太频繁</td><td>等待；重试；少量请求</td></tr><tr><td>网页数据空</td><td>动态加载/XPath 错</td><td>F12 看接口；打印解析结果</td></tr><tr><td>文件打不开/乱码</td><td>编码/路径错</td><td><code>encoding=&quot;utf-8&quot;</code>；检查路径</td></tr><tr><td>下载文件 0 字节</td><td>URL 过期/防盗链</td><td>重新拿 URL；带 Referer/Cookie</td></tr></tbody></table></div>
+<p>调试万能三步：<strong>先打印、再判断、后取值</strong>。</p>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>print(response.status_code)
+print(response.text[:500])
+print(len(items))
+print(items[0] if items else &quot;空列表&quot;)</code></pre>
+<h2 id="h-175-12-day7-day14-自测题">12. day7–day14 自测题</h2>
+<details><summary>1. requests 里 text 和 content 有什么区别？</summary>
+<p><code>text</code> 是文本（字符串），适合 HTML、JSON、TXT；<code>content</code> 是二进制字节，适合图片、音频、视频，写文件时用 <code>wb</code>。</p>
+</details>
+<details><summary>2. 为什么加了 User-Agent 就能访问？</summary>
+<p>因为网站通过请求头判断来的是不是浏览器；requests 默认 UA 是 python-requests，容易被拒。伪装成浏览器的 UA 能通过一些简单检查，但不是万能，复杂反爬还是会被拒。</p>
+</details>
+<details><summary>3. XPath 返回的结果是什么类型？</summary>
+<p>是列表。取单个要用 <code>[0]</code>；使用前最好判断是否为空，否则会 IndexError。</p>
+</details>
+<details><summary>4. 为什么用 DrissionPage 而不是 requests？</summary>
+<p>当数据由 JS 动态加载、需要登录、要点击或滚动时，requests 拿不到，DrissionPage 可以驱动真实浏览器。静态网页用 requests 更快更简单。</p>
+</details>
+<details><summary>5. 字典取值 <code>d[&quot;x&quot;]</code> 和 <code>d.get(&quot;x&quot;)</code> 区别？</summary>
+<p><code>d[&quot;x&quot;]</code> 在键不存在时抛 KeyError；<code>d.get(&quot;x&quot;)</code> 返回 None（或你指定默认值），不会报错。抓网页数据字段可能缺失，建议用 get 或 try/except。</p>
+</details>
+<details><summary>6. CSV 为什么要 <code>newline=&quot;&quot;</code> 和 <code>encoding=&quot;utf-8&quot;</code>？</summary>
+<p><code>newline=&quot;&quot;</code> 防止 Windows 写入时多空行；UTF-8 防止中文乱码。如果 Excel 仍乱码，可以用 <code>utf-8-sig</code>。</p>
+</details>
+<details><summary>7. 今天要抓一个公开网页的标题，写出步骤。</summary>
+<p>1）F12 看标题在哪个标签；2）requests 加 UA 发请求；3）etree.HTML 解析；4）XPath 取 text()；5）保存或打印。如果 XPath 没结果，先打印 response.text，确认数据是否真的在 HTML 里。</p>
+</details>
+<details><summary>8. 怎么判断一个网页是不是动态加载？</summary>
+<p>查看网页源代码搜你要的数据：搜不到但页面显示有，通常就是动态加载；F12 → Network → Fetch/XHR 刷新，找返回 JSON 的请求。</p>
+</details>
+<details><summary>9. 写一个把列表保存成 CSV 的例子。</summary>
+<pre class="code-block has-lang"><span class="lang-badge">python</span><code>import csv
+rows = [[&quot;a&quot;, 1], [&quot;b&quot;, 2]]
+with open(&quot;out.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    w = csv.writer(f)
+    w.writerow([&quot;名称&quot;, &quot;数量&quot;])
+    w.writerows(rows)</code></pre>
+</details>
+<details><summary>10. 遇到 KeyError 怎么排查？</summary>
+<p>先打印数据 <code>print(item)</code>，看实际有哪些键；逐层打印 <code>print(item.keys())</code>。可能是字段名写错、数据缺失或接口变了；用 <code>.get()</code> 和 try/except 容错。</p>
+</details>
+<h2 id="h-186-13-接下来学什么">13. 接下来学什么</h2>
+<p>你现在真正学的是 <strong>day7–day14</strong>：</p>
+<ul>
+<li>day7 请求网页、保存图片；</li>
+<li>day8 XPath 解析；</li>
+<li>day9 多页抓取、文件保存；</li>
+<li>day10 JSON/动态数据；</li>
+<li>day11 GET/POST、字符串处理；</li>
+<li>day12 正则、视频音频合并；</li>
+<li>day13 浏览器自动化；</li>
+<li>day14 监听接口 + CSV。</li>
+</ul>
+<p>后面的路线（<strong>还没学，不要拿它接单</strong>）：</p>
+<ol>
+<li><strong>day15</strong>：程序员兼职平台信息提取与筛选（复习 DrissionPage、翻页、CSV）。</li>
+<li><strong>day16</strong>：Cookie 持久化登录（用真实浏览器登录一次，保存登录状态）。</li>
+<li><strong>day17</strong>：验证码、滑块（需要第三方打码，有成本，也有合规限制）。</li>
+<li>再往后是数据分析、可视化和 AI 工具；等基础更稳再学。</li>
+</ol>
+<p>接下来 7 天只做三件事：</p>
+<ol>
+<li>把 day7–day14 的代码各跑通一次，理解每一行。</li>
+<li>做 3 个自己的小项目：豆瓣电影 Top250、公开壁纸下载、公开文章列表抓取 + CSV。</li>
+<li>拿这 3 个项目去接“公开网页、少量数据”的小单；每单先给 5–10 条小样，确认字段和格式，再收定金/走平台。</li>
+</ol>
+<p>先别接“要登录、要验证码、要上万条、要 APP 私有数据”的单。你现在能稳定交付的，是把公开网页上的信息整理成 CSV/Excel。把这一点做好，比什麽都会一点更值钱。</p>
+<hr>
+<p><strong>最后提醒</strong>：这份讲义只是复习材料；代码中的 Cookie、Referer、接口地址要换成你自己的，并且只用在你被允许访问的公开页面。遇到有争议的数据，先停，问清楚再抓。</p>
+      <div class="footer">
+        Generated 2026-12-25 · html-doc skill ·
+        <a
+          href="#"
+          onclick="
+            window.print();
+            return false;
+          "
+          >打印 / 导出 PDF</a
+        >
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = localStorage.getItem("html-doc-theme");
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+        var btn = document.getElementById("themeToggle");
+        btn.textContent = root.getAttribute("data-theme") === "dark" ? "☀️ 浅色" : "🌓 深色";
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          btn.textContent = next === "dark" ? "☀️ 浅色" : "🌓 深色";
+          try {
+            localStorage.setItem("html-doc-theme", next);
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>
