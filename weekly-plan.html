@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python 课程后半程 · 按周学习表</title>
+    <style>
+      :root {
+        --bg: #fafaf8;
+        --bg-alt: #f0efe9;
+        --card: #ffffff;
+        --fg: #1f2328;
+        --fg-muted: #6a737d;
+        --accent: #0a66c2;
+        --accent-soft: rgba(10, 102, 194, 0.1);
+        --border: #e2e2dc;
+        --code-bg: #f4f3ee;
+        --code-fg: #24292f;
+        --th-bg: #f0efe9;
+        --link: #0a66c2;
+        --answer-bg: #fffdf3;
+        --answer-border: #e8c84a;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.05);
+      }
+      [data-theme="dark"] {
+        --bg: #16181d;
+        --bg-alt: #1d2026;
+        --card: #1e2128;
+        --fg: #e6e6e6;
+        --fg-muted: #9aa0a6;
+        --accent: #7cb3ff;
+        --accent-soft: rgba(124, 179, 255, 0.12);
+        --border: #2e323a;
+        --code-bg: #121419;
+        --code-fg: #d7dae0;
+        --th-bg: #262a33;
+        --link: #7cb3ff;
+        --answer-bg: #23261d;
+        --answer-border: #8a7a2f;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", Roboto, sans-serif;
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+      /* header bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 10px 24px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar .doc-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .theme-toggle {
+        flex-shrink: 0;
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--fg);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      /* headings */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        line-height: 1.35;
+        margin: 1.6em 0 0.6em;
+        color: var(--fg);
+      }
+      h1 {
+        font-size: 1.9em;
+        padding-bottom: 0.4em;
+        border-bottom: 3px solid var(--accent);
+        margin-top: 0;
+      }
+      h1:not(:first-child) {
+        margin-top: 1.8em;
+      }
+      h2 {
+        font-size: 1.45em;
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--border);
+      }
+      h3 {
+        font-size: 1.2em;
+      }
+      h4 {
+        font-size: 1.05em;
+      }
+      /* toc */
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 24px 0;
+        box-shadow: var(--shadow);
+      }
+      .toc h2 {
+        border: none;
+        margin: 0 0 8px;
+        font-size: 1em;
+        color: var(--fg-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .toc ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .toc li {
+        margin: 2px 0;
+      }
+      .toc a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      .toc .toc-l3 {
+        padding-left: 1.4em;
+        font-size: 0.95em;
+      }
+      /* text */
+      p {
+        margin: 0.8em 0;
+      }
+      a {
+        color: var(--link);
+      }
+      strong {
+        font-weight: 650;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2em 0;
+      }
+      blockquote {
+        margin: 1em 0;
+        padding: 0.4em 1.1em;
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        color: var(--fg);
+      }
+      blockquote p {
+        margin: 0.5em 0;
+      }
+      /* code */
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 0.88em;
+        background: var(--code-bg);
+        color: var(--code-fg);
+        padding: 0.15em 0.4em;
+        border-radius: 5px;
+      }
+      pre.code-block {
+        position: relative;
+        background: var(--code-bg);
+        color: var(--code-fg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        line-height: 1.55;
+        margin: 1.1em 0;
+      }
+      pre.code-block code {
+        background: none;
+        padding: 0;
+        font-size: 0.9em;
+      }
+      .lang-badge {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        font-size: 11px;
+        color: var(--fg-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1px 8px;
+        border-radius: 999px;
+      }
+      /* lists */
+      ul,
+      ol {
+        padding-left: 1.6em;
+        margin: 0.8em 0;
+      }
+      li {
+        margin: 0.3em 0;
+      }
+      li.task {
+        list-style: none;
+        margin-left: -1.2em;
+      }
+      li.task input {
+        accent-color: var(--accent);
+        margin-right: 0.5em;
+      }
+      li.task.done {
+        color: var(--fg-muted);
+        text-decoration: line-through;
+      }
+      /* tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 1.1em 0;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.95em;
+      }
+      th,
+      td {
+        padding: 8px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: var(--th-bg);
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: var(--accent-soft);
+      }
+      /* quiz answers */
+      details.answer {
+        background: var(--answer-bg);
+        border: 1px solid var(--answer-border);
+        border-radius: 10px;
+        margin: 1.1em 0;
+        overflow: hidden;
+      }
+      details.answer summary {
+        cursor: pointer;
+        padding: 12px 16px;
+        font-weight: 600;
+        user-select: none;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      details.answer summary::-webkit-details-marker {
+        display: none;
+      }
+      details.answer summary::before {
+        content: "▶";
+        font-size: 0.8em;
+        color: var(--answer-border);
+        transition: transform 0.15s;
+      }
+      details.answer[open] summary::before {
+        transform: rotate(90deg);
+      }
+      details.answer summary .answer-tag {
+        font-size: 0.78em;
+        font-weight: 700;
+        color: var(--answer-border);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      details.answer .answer-body {
+        padding: 0 16px 14px;
+        border-top: 1px dashed var(--answer-border);
+      }
+      details.answer .answer-body p:first-child {
+        margin-top: 0.9em;
+      }
+      details.answer .answer-body > :last-child {
+        margin-bottom: 0.4em;
+      }
+      /* footer */
+      .footer {
+        margin-top: 3em;
+        padding-top: 1em;
+        border-top: 1px solid var(--border);
+        color: var(--fg-muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      /* print */
+      @media print {
+        body {
+          background: #fff;
+        }
+        .topbar {
+          display: none;
+        }
+        .page {
+          max-width: none;
+          padding: 0;
+        }
+        details.answer {
+          border-color: #ccc;
+          background: #fff;
+        }
+        details.answer summary::before {
+          content: "▸ ";
+        }
+        details.answer:not([open]) {
+          border-style: dashed;
+        }
+        details.answer:not([open]) summary {
+          color: #333;
+        }
+        pre.code-block,
+        .table-wrap,
+        blockquote {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <span class="doc-title">Python 课程后半程 · 按周学习表</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+        🌓 主题
+      </button>
+    </div>
+    <div class="page">
+      <nav class="toc"><h2>目录</h2><ul><li class="toc-l1"><a href="#h-0-python-课程后半程-按周学习表">Python 课程后半程 · 按周学习表</a></li><li class="toc-l2"><a href="#h-2-怎么用">怎么用</a></li><li class="toc-l2"><a href="#h-4-第1周-day15-day18-让程序点网页-处理登录">第1周：day15–day18（让程序点网页、处理登录）</a></li><li class="toc-l2"><a href="#h-9-第2周-day19-day22-数据清洗-画图-接单实战">第2周：day19–day22（数据清洗、画图、接单实战）</a></li><li class="toc-l2"><a href="#h-14-第3周-day23-day24-app01-app02-作品集与-ai-爬虫入门">第3周：day23–day24 + app01–app02（作品集与 AI 爬虫入门）</a></li><li class="toc-l2"><a href="#h-19-第4周-app03-app06-ai-爬虫正式落地-js-逆向">第4周：app03–app06（AI 爬虫正式落地 + JS 逆向）</a></li><li class="toc-l2"><a href="#h-24-第5周-app07-app10-agent-工具-skill-工程-生活与自媒体">第5周：app07–app10（Agent 工具、Skill 工程、生活与自媒体）</a></li><li class="toc-l2"><a href="#h-29-第6周-app11-app14-语音-agent-多-agent-网站前后端">第6周：app11–app14（语音 Agent、多 Agent、网站前后端）</a></li><li class="toc-l2"><a href="#h-34-第7周-app15-app19-数据库-部署-openclaw-桌宠-打包-rag">第7周：app15–app19（数据库、部署、OpenClaw、桌宠、打包、RAG）</a></li><li class="toc-l2"><a href="#h-39-第8周-app20-app24-agent-的巡检-浏览器-游戏-舆情与自我优化">第8周：app20–app24（Agent 的巡检、浏览器、游戏、舆情与自我优化）</a></li><li class="toc-l2"><a href="#h-44-每周复盘模板">每周复盘模板</a></li><li class="toc-l2"><a href="#h-46-最后提醒">最后提醒</a></li></ul></nav> <h1 id="h-0-python-课程后半程-按周学习表">Python 课程后半程 · 按周学习表</h1>
+<blockquote><p>这页只做“后半程怎么排”。你真正学过的还是 <strong>day7–day14</strong>；下面这些是还没学的课程，不能算已掌握，也不要拿来接单。</p>
+<p>排法：把后面的 34 节按 8 周分组，每周 4–5 节，每节先看课/笔记，再自己敲一遍。每周末做一次小复盘：能不看代码说出这一周的主线，并完成“本周产出”。</p></blockquote>
+<h2 id="h-2-怎么用">怎么用</h2>
+<ul>
+<li>拿一张纸或你现有的 8 周打卡表，把第 1 周到第 8 周抄进去。</li>
+<li>每学完一节，在 day 编号后面打勾：<code>day15 ✅</code>。</li>
+<li>某节卡住超过 2 小时，先记下“卡点”，跳过去，周末集中问；别停在一节课上耗一周。</li>
+<li>每周只要求一个产出，不求把每个字都记住。</li>
+<li>时间不够就拉长到 10–12 周；先保证每周真的动手写代码。</li>
+</ul>
+<h2 id="h-4-第1周-day15-day18-让程序点网页-处理登录">第1周：day15–day18（让程序点网页、处理登录）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>day15 程序员兼职平台信息提取</strong>：DrissionPage 打开搜索页，抓任务/岗位卡片里的标题、价格、状态、描述、链接；学会翻页和“多关键词 + 多页 + 保存 CSV”。</li>
+<li><strong>day16 Cookie 反爬与持久化登录</strong>：为什么要登录态；requests 拿不到时用真实浏览器；登录一次后保存 Cookie 再继续请求；理解 Cookie 池/轮换和失效处理。</li>
+<li><strong>day17 验证码与滑块</strong>：普通图形验证码、滑块验证码怎么识别；第三方打码平台（超级鹰）的用法；鼠标拖动/重试流程；再用多线程提速一个小爬虫（豆瓣 250）。</li>
+<li><strong>day18 闲鱼 sign 与接口采集</strong>：先看接口请求里的 <code>t</code>、<code>sign</code>、<code>data</code>；理解“时间戳 + token + 数据经过加密”的逆向思路；最后用 DrissionPage 监听接口收响应，保存商品区域/售价/标题到 CSV。</li>
+</ul>
+<p><strong>本周产出</strong>：能对兼职平台一个关键词抓 2 页并存成 CSV；能解释“为什么有时候 requests 不行、需要浏览器”。</p>
+<p><strong>卡点</strong>：Cookie 有实效、验证码会失败、页面会改版；别把 Cookie 发给别人，别硬绕付费/隐私数据。</p>
+<h2 id="h-9-第2周-day19-day22-数据清洗-画图-接单实战">第2周：day19–day22（数据清洗、画图、接单实战）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>day19 考研数据抓取与清洗</strong>：POST 接口+分页+年份循环；把“列表套字典”的 <code>allData</code> 转成 pandas DataFrame；<code>to_csv</code> 保存；<code>groupby</code>、<code>get_group</code>、按专业求平均分。</li>
+<li><strong>day20 数据可视化</strong>：pandas 去空值、转数字、筛年份；按专业/学校统计；PyEcharts 画 Bar、Line、Pie、横向柱状图和柱线组合图；Page 把多个图合成一页。</li>
+<li><strong>day21 行业薪资分析</strong>：AI 分析招聘数据，结合 pandas 核对数字；画就业数据大屏；了解 AI 编程和 AIGC 的概念，知道它能做什么、不能做什么。</li>
+<li><strong>day22 接单避坑指南</strong>：接单前问清数据量、字段、图片、验证码、账号、交付格式；报价与定金；先给 5–10 条样例；用 DrissionPage 抓贝壳并保存 Excel；认识多图验证码和滑块的差别。</li>
+</ul>
+<p><strong>本周产出</strong>：一个小型数据分析项目：抓/用一份数据 → 清洗 → 画 2 张图 → 写出 3 条结论。再写一页“接单必问清单”。</p>
+<p><strong>卡点</strong>：pandas 的列名/分组、pyecharts 的配置项不用背；先能查到、能改数据。别把老师的报价单当自己的报价，先小单验证。</p>
+<h2 id="h-14-第3周-day23-day24-app01-app02-作品集与-ai-爬虫入门">第3周：day23–day24 + app01–app02（作品集与 AI 爬虫入门）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>day23 Git/Gitee/CSDN 与个人品牌</strong>：Git 本地版本控制、Gitee 云仓库、PyCharm 克隆/提交/推送/拉取、README；把作品集上传；了解 CSDN 写教程的排版和引流。</li>
+<li><strong>day24 作品集与简历优化</strong>：GitHub Pages 个人网站；用作品集/数据说明能力；优化项目经历，不写“精通”；了解代理池、Cookie/UA 池、BeautifulSoup、异常处理和定时任务；认识 Trae 等 AI 编程工具。</li>
+<li><strong>app01 AI 智能爬虫</strong>：XPath 会随网页改版失效，换个思路——把页面 HTML 交给大模型提取；学会 API Key、环境变量、DeepSeek 接口调用；提示词四层法（角色、需求规则、格式范例、容错）；让模型返回 JSON。</li>
+<li><strong>app02 Token 经济学</strong>：只发送 body、去掉 head；列表页商品“同一张卡片”原则；一次提取多个商品；输出用 JSON 数组；了解 Token 成本与本地 AI 桥接服务。</li>
+</ul>
+<p><strong>本周产出</strong>：给 day14 的小红书项目写一份 README，放到 Gitee/GitHub；再写一个“用 AI 从一段网页提取标题/价格”的小脚本。</p>
+<p><strong>卡点</strong>：API Key 不能发给别人；大模型会编，必须给它规则和 JSON 样例；只看 <code>body</code> 也可能不够，先确认数据到底在哪里。</p>
+<h2 id="h-19-第4周-app03-app06-ai-爬虫正式落地-js-逆向">第4周：app03–app06（AI 爬虫正式落地 + JS 逆向）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>app03 专题情报雷达</strong>：让 AI 定时上网收集某个主题的信息，生成价格/热点报告；了解 WorkBuddy/自动任务；把“每天重复看的网页”变成自己的情报系统。</li>
+<li><strong>app04 AI 爬虫的终极形态</strong>：Crawl4AI 基础：抓网页、交给 AI 提取；对比手写选择器和 AI 生成规则；了解三种配置。</li>
+<li><strong>app05 动态页面与 JS 逆向</strong>：字典/列表复习、MD5、AES/RSA 的直觉；网易云 <code>weapi</code> 的 <code>params</code>/<code>encSecKey</code> 是什么；风控六道门；认识 AI 逆向工具 firefox-reverse。</li>
+<li><strong>app06 AI 游戏智能体</strong>：用 Trae 做网页跳一跳；HTML/CSS/JS 三件套、Canvas 与设备像素比；手动玩法、状态机、物理抛物线、排行榜、自动挂机；学会写分阶段的提示词。</li>
+</ul>
+<p><strong>本周产出</strong>：用 Crawl4AI 抓一个公开页面并输出 JSON/CSV；写出“爬虫为什么会遇到加密参数”的 5 句话解释；跑通一个小游戏骨架。</p>
+<p><strong>卡点</strong>：JS 逆向不是听完就会，先理解“请求参数从哪来”；这周只要求概念清楚+能跟着做，不要求独立破一个站。</p>
+<h2 id="h-24-第5周-app07-app10-agent-工具-skill-工程-生活与自媒体">第5周：app07–app10（Agent 工具、Skill 工程、生活与自媒体）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>app07 WorkBuddy 智能体</strong>：Agent 与传统 AI 的区别；工作空间；Skill 四件套 <code>SKILL.md</code>、references、scripts、assets；装 QQ 邮箱 Skill、授权码、微信远程指挥；批量邮件。</li>
+<li><strong>app08 Skill 工程</strong>：命令行参数 <code>sys.argv</code>；自己写一个 read-test Skill；淘宝评论骨架（DrissionPage + pyautogui 滚动 + CSV）；让 WorkBuddy 把脚本封装成标准 Skill；设置定时任务。</li>
+<li><strong>app09 生活 Agent</strong>：ADB 连接手机、开发者模式、USB 调试；ADBKeyboard；AutoGLM Phone 看屏/点击/比较外卖价格；封装 Skill；安全边界（不下单、不付款）。</li>
+<li><strong>app10 自媒体 Agent</strong>：AutoCLI 抓热榜；知乎自动发布器的登录、检查、草稿/直发；WorkBuddy 自动运营 Skill；先人工审核再发布。</li>
+</ul>
+<p><strong>本周产出</strong>：做一个自己的小 Skill（比如读取某个文件并输出），在 Agent 里成功调用一次；能解释“Skill 为什么是模块化能力包”。</p>
+<p><strong>卡点</strong>：ADB、授权码、浏览器登录、权限全访问等步骤容易漏；按清单逐项勾。别让 Agent 自动付款、发私信或动隐私数据。</p>
+<h2 id="h-29-第6周-app11-app14-语音-agent-多-agent-网站前后端">第6周：app11–app14（语音 Agent、多 Agent、网站前后端）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>app11 语音 Agent</strong>：AI 幻觉的原因；RAG 开卷考试（检索→增强→生成）；ASR/TTS；Flask 网页三函数；Edge-TTS 及失败降级；10 轮记忆控制 Token；上传资料 + Function Calling。</li>
+<li><strong>app12 多 Agent 编排</strong>：单 Agent 与多 Agent；五种协作方式（流水线、并行、层级、群聊、交接）；WorkBuddy 专家与专家团；用代码复刻“侦探所”。</li>
+<li><strong>app13 前端</strong>：网站三块（前端、后端、数据库）；HTML 标签、CSS、SPA、localStorage；做“猛宠领养中心”；用 WorkBuddy 前端专家生成页面。</li>
+<li><strong>app14 后端</strong>：Flask 路由、GET/POST、JSON；requests 调 Flask；跨域 CORS；WorkBuddy 后端专家给前端接数据。</li>
+</ul>
+<p><strong>本周产出</strong>：一个能对话的语音/文本小网页；一个“输入 → 后端返回”的最小 Flask 项目；能说清浏览器、后端、数据库各自负责什么。</p>
+<p><strong>卡点</strong>：端口被占用、跨域报错、API Key 泄漏是高频问题；先看终端报错，再改。多 Agent 不是越多越好，角色要专一。</p>
+<h2 id="h-34-第7周-app15-app19-数据库-部署-openclaw-桌宠-打包-rag">第7周：app15–app19（数据库、部署、OpenClaw、桌宠、打包、RAG）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>app15 数据库与部署</strong>：数据库/表/字段/记录；SQLite；Flask-SQLAlchemy 建表、增删改查；WorkBuddy 把写死的数据迁到数据库；阿里云 ECS（Ubuntu 22.04）部署上线。</li>
+<li><strong>app16 OpenClaw</strong>：Node.js 前置；npm 安装固定版本；DeepSeek 模型插件；<code>openclaw gateway</code> 服务；网页端 token；接 QQ 机器人；Skill 目录；从 ClawHub 装 Skill。</li>
+<li><strong>app17 桌面程序</strong>：Tkinter 窗口、标签、按钮、输入框；事件与回调；<code>after()</code> 做倒计时；“摸鱼提醒”小工具；让 AI 做桌面宠物；图片要保存为变量，防止被回收。</li>
+<li><strong>app18 一键打包</strong>：把 Python 桌面程序打包成 exe；图标、资源文件、路径和常见打包报错。</li>
+<li><strong>app19 Skill 蒸馏与 RAG</strong>：工作方式 vs 工作步骤；女娲调研→提炼→验证；达尔文评估/优化 Skill；RAG 更新知识；素材不够就标注“不知道”。</li>
+</ul>
+<p><strong>本周产出</strong>：一个带 SQLite 增删改查的小网站（先能在本地跑）；一个能启动的桌面小程序；一份自己写的 <code>SKILL.md</code>。</p>
+<p><strong>卡点</strong>：数据库路径、实例/根目录、云服务器密码和端口容易错。部署时不要把密码、API Key 写进公开仓库。</p>
+<h2 id="h-39-第8周-app20-app24-agent-的巡检-浏览器-游戏-舆情与自我优化">第8周：app20–app24（Agent 的巡检、浏览器、游戏、舆情与自我优化）</h2>
+<p><strong>学什么</strong></p>
+<ul>
+<li><strong>app20 GitHub 巡检</strong>：抓 GitHub 热榜/热门项目；用 AI 读 README 打分；做成定时巡检 + 消息推送（钉钉/其他）。</li>
+<li><strong>app21 智能浏览器</strong>：让 Agent 自动打开网页、搜索、点击、收集信息；理解“感知→决策→执行”的循环。</li>
+<li><strong>app22 游戏世界</strong>：让视觉模型看 2048 截图，决定上/下/左/右；iframe、元素截图、base64 传图、键盘执行；用白名单过滤模型回答。</li>
+<li><strong>app23 全域舆情与 RAG</strong>：Embedding、文档切块、ChromaDB、向量检索、把检索内容塞进提示词；封装成知识库 Skill。</li>
+<li><strong>app24 自我进化实验</strong>：让 AI 生成代码 → 运行 → 看结果 → 再改；了解“让算法自动优化”的闭环和风险。</li>
+</ul>
+<p><strong>本周产出</strong>：一个“每日 GitHub 项目简报”；一个能吸收固定资料并回答的 RAG 小问答；一张把 Agent 流程画出来的图。</p>
+<p><strong>卡点</strong>：这周内容前沿、概念多，先理解流程，不要求全部独立实现。任何自动发包/自动执行都要加人工确认和权限边界。</p>
+<h2 id="h-44-每周复盘模板">每周复盘模板</h2>
+<pre class="code-block has-lang"><span class="lang-badge">text</span><code>第 __ 周（day__–day__）
+
+这周我学了：
+1.
+2.
+3.
+
+我亲手运行的代码/做的项目：
+
+我还解释不清的概念：
+
+下周先解决的一个问题：</code></pre>
+<h2 id="h-46-最后提醒">最后提醒</h2>
+<ul>
+<li>你目前真正会的是 day7–day14；这 8 周是接下来的学习路线，不是“现在已经会”。</li>
+<li>第 1–2 周学完，才适合去接“需要登录/验证码/多页”的小单；第 3 周之后才有作品集和 AI 工具。</li>
+<li>先完成一个小项目，再谈接单；先能稳定交付，再涨价。</li>
+</ul>
+      <div class="footer">
+        Generated 2026-12-25 · html-doc skill ·
+        <a
+          href="#"
+          onclick="
+            window.print();
+            return false;
+          "
+          >打印 / 导出 PDF</a
+        >
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = localStorage.getItem("html-doc-theme");
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+        var btn = document.getElementById("themeToggle");
+        btn.textContent = root.getAttribute("data-theme") === "dark" ? "☀️ 浅色" : "🌓 深色";
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          btn.textContent = next === "dark" ? "☀️ 浅色" : "🌓 深色";
+          try {
+            localStorage.setItem("html-doc-theme", next);
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>
